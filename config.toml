@@ -1,0 +1,20 @@
+model_provider = "deepseek-relay"
+model = "deepseek-v4-pro"
+review_model = "deepseek-v4-flash"
+model_reasoning_effort = "xhigh"
+disable_response_storage = true
+network_access = "enabled"
+windows_wsl_setup_acknowledged = true
+model_context_window = 1000000
+model_auto_compact_token_limit = 900000
+
+[model_providers.deepseek-relay]
+name = "DeepSeek"
+base_url = "http://127.0.0.1:4445/v1"
+env_key = "DEEPSEEK_API_KEY"
+
+[model_providers.OpenAI]
+name = "OpenAI"
+base_url = "https://ai.laodog.top"
+wire_api = "responses"
+requires_openai_auth = true

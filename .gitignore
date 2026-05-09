@@ -1,0 +1,33 @@
+# Local editor / assistant settings
+.claude/settings.local.json
+
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+*.token
+
+# Runtime logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.python-version
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Rust
+target/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
