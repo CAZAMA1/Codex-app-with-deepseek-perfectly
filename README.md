@@ -137,6 +137,21 @@ env_key = "DEEPSEEK_API_KEY"
 
 切换后需要重启 Codex 桌面端。
 
+### 插件兼容性提示
+
+实测发现：如果一开始直接使用 ChatGPT 中转站 API，Codex 中的插件功能可能不可用；但先切换到 OpenAI 账号登录模式，让 Codex 完成账号态初始化后，再通过 `switch-provider.ps1` 切换到 ChatGPT 中转站模式，插件功能可以继续正常使用。
+
+推荐顺序：
+
+```text
+1. 运行 switch-provider.ps1，选择 [1] OpenAI 账号登录
+2. 重启 Codex，并确认插件功能可用
+3. 再次运行 switch-provider.ps1，选择 [3] ChatGPT 中转站
+4. 重启 Codex，继续使用中转站 API 和插件功能
+```
+
+这个现象可能与 Codex 的账号登录态、插件权限初始化或本地缓存有关。脚本本身只修改模型 provider 配置，不会写入 API Key，也不会修改插件配置。
+
 ## 模型名映射
 
 `model-proxy.py` 会自动处理以下模型名映射：
@@ -183,6 +198,10 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 确认 `start.ps1` 已经运行，且 `model-proxy.py` 正在监听 `127.0.0.1:4445`。Codex 应该访问 `4445`，而不是直接访问 `4446`。
 
+### 使用中转站 API 时插件不可用
+
+可以先切到 OpenAI 账号登录模式并重启 Codex，确认插件可以正常加载；然后再用 `switch-provider.ps1` 切回 ChatGPT 中转站模式并重启 Codex。这个流程通常可以保留插件能力，同时让模型请求走中转站 API。
+
 ### 端口被占用
 
 默认端口：
@@ -219,4 +238,3 @@ python .\model-proxy.py
 ## License
 
 根目录脚本按项目用途发布；`codex-relay/` 子目录保留其原始 MIT License。
-
