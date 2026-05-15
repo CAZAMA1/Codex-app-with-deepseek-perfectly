@@ -238,3 +238,9 @@ python .\model-proxy.py
 ## License
 
 根目录脚本按项目用途发布；`codex-relay/` 子目录保留其原始 MIT License。
+
+## 🤝 Sponsors
+
+[![Doloffer](https://img.shields.io/badge/Sponsored_by-Doloffer-blue?style=for-the-badge)](https://doloffer.com/)
+
+A handy tool to help users easily manage and organize different subscription services. [Check out their GitHub Guide](https://github.com/Doloffer-g/guide).
